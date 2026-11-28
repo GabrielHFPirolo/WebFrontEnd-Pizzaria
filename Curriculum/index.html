@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Idiqlat:wght@200;300;400&display=swap"
+      rel="stylesheet"
+    />
+    <title>Currículo - Gabriel Henrique Ferreira Pirolo</title>
+  </head>
+
+  <body>
+    <div class="header">
+      <figure>
+        <img
+          src="images/perfil_photo.jpg"
+          alt="Foto de Gabriel Pirolo"
+          class="foto-perfil"
+          width="100"
+          height="100"
+        />
+        <figcaption>Gabriel Henrique Ferreira Pirolo</figcaption>
+      </figure>
+
+      <p>Desenvolvedor Web Front-end</p>
+    </div>
+    <section class="contato">
+      <h2>Contato</h2>
+      <ul>
+        <li>
+          <img src="icons/telephone.svg" alt="Telefone Icon" width="20" />
+          <strong>Telefone:</strong> +55 43 98485-9532
+        </li>
+        <li>
+          <img src="icons/email.svg" alt="Email Icon" width="20" />
+          <strong>Email:</strong>
+          gabrielpirolo25@gmail.com
+        </li>
+        <li>
+          <img src="icons/linkedin.svg" alt="Linkedin Icon" width="20" />
+          <strong>LinkedIn:</strong>
+          <a
+            href="https://linkedin.com/in/gabriel-henrique-ferreira-pirolo-161369347"
+            target="_blank"
+          >
+            linkedin.com/in/gabriel-henrique-ferreira-pirolo-161369347</a
+          >
+        </li>
+        <li>
+          <img src="icons/github.svg" alt="Github Icons" width="20" />
+          <strong>GitHub:</strong>
+          <a href="https://github.com/GabrielHFPirolo" target="_blank">
+            github.com/GabrielHFPirolo</a
+          >
+        </li>
+      </ul>
+    </section>
+    <section class="habilidades">
+      <h2>Habilidades</h2>
+      <ul>
+        <li>JavaScript</li>
+        <li>HTML5 & CSS3</li>
+        <li>React</li>
+        <li>Node.js</li>
+        <li>Flexbox & Grid</li>
+        <li>Git & GitHub</li>
+      </ul>
+    </section>
+    <section class="resumo">
+      <h2>Resumo</h2>
+      <p>
+        Desenvolvedor front-end com 1 ano de experiência na criação de
+        interfaces de usuário modernas e responsivas. Apaixonado por construir
+        experiências digitais acessíveis e de alta qualidade.
+      </p>
+    </section>
+    <section>
+      <h2>Ods que Pretendo Contribuir</h2>
+      <figure>
+        <img
+          src="images/ods4.svg"
+          alt="Objetivo de Desenvolvimento Sustentável 4 - Educação de Qualidade"
+          width="300"
+        />
+        <figcaption>ODS 4 - Educação de Qualidade</figcaption>
+      </figure>
+    </section>
+    <section class="experiencia">
+      <h2>Experiência Profissional</h2>
+      <div class="item-experiencia">
+        <h3>Desenvolvedor Júnior | Empresa Fictícia - 1</h3>
+        <p class="periodo">06/2025 - Atualmente</p>
+        <ul>
+          <li>
+            Responsável pelo desenvolvimento e manutenção de componentes
+            front-end utilizando React.
+          </li>
+          <li>
+            Colaborou com equipes de design e back-end para entregar novas
+            funcionalidades.
+          </li>
+          <li>
+            Otimizou o desempenho do site, resultando em uma melhoria de 30% na
+            velocidade de carregamento.
+          </li>
+        </ul>
+      </div>
+      <div class="item-experiencia">
+        <h3>Estagiário | Empresa Fictícia - 2</h3>
+        <p class="periodo">01/2025 - 05/2025</p>
+        <ul>
+          <li>
+            Participou do desenvolvimento de interfaces de usuário para
+            aplicações web.
+          </li>
+          <li>Trabalhou com a equipe para implementar layouts responsivos.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="educacao">
+      <h2>Educação</h2>
+      <div class="item-educacao">
+        <h3>Engenharia de Software</h3>
+        <p>Universidade Tecnológica Federal do Paraná | 2028</p>
+      </div>
+    </section>
+    <section class="modal" id="modalSection">
+      <button id="open-modal">Enviar informações de contato</button>
+      <dialog id="modal1">
+        <p>Modal com Formulário</p>
+        <form action="dialog">
+          <label>Nome Completo: <input type="text" name="nome" /></label>
+          <label>Link Intagram: <input type="text" name="link_insta" /></label>
+          <label
+            >Número Whatsapp: <input type="text" name="numero_whatsapp"
+          /></label>
+          <button type="submit">Enviar</button>
+          <button type="button" id="exit">Sair</button>
+        </form>
+      </dialog>
+    </section>
+    <script>
+      const modal = document.getElementById("modal1");
+      const exit = document.getElementById("exit");
+      const openModal = document.getElementById("open-modal");
+
+      openModal.addEventListener("click", () => {
+        modal.showModal();
+      });
+
+      exit.addEventListener("click", () => {
+        modal.close();
+      });
+    </script>
+  </body>
+</html>

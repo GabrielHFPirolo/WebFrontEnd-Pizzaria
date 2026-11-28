@@ -1,0 +1,304 @@
+<!doctype html>
+
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>All'Italiana</title>
+
+    <script>
+      const temaInicial =
+        localStorage.getItem("tema") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", temaInicial);
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Idiqlat:wght@200;300;400&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+  </head>
+
+  <body>
+    <header class="header-bg" id="inicio">
+      <nav class="menu-header">
+        <a href="#inicio" class="brand">All'Italiana</a>
+
+        <div class="nav-acoes">
+          <button type="button" id="theme-toggle" class="icone-btn" aria-label="Ativar modo escuro">&#9790;</button>
+          <button type="button" id="menu-toggle" class="icone-btn menu-toggle" aria-label="Abrir menu">
+            <span class="menu-toggle-barras"></span>
+          </button>
+        </div>
+
+        <ul id="menu-links">
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#delivery">Delivery</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#historia">Nossa História</a></li>
+          <li><a href="#contatos">Contatos</a></li>
+          <li><a href="cadastro.html">Cadastro</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+      </nav>
+
+      <section class="title-subtitle">
+        <h1>All'Italiana</h1>
+        <h2>A verdadeira experiência e sabor da pizza italiana...</h2>
+        <a href="#cardapio" class="btn">Ver cardápio</a>
+      </section>
+
+      <div class="tricolor"></div>
+    </header>
+
+    <main>
+      <section class="section cardapio" id="cardapio">
+        <div class="container">
+          <p class="eyebrow">Il Menù</p>
+          <h2 class="section-title">Nosso Cardápio</h2>
+          <p class="section-intro">
+            Massa de longa fermentação, ingredientes frescos e forno a lenha.
+            Escolha a sua categoria favorita.
+          </p>
+
+          <div class="tabs">
+            <a class="tab active" href="#pizzas">Pizzas</a>
+            <a class="tab" href="#bebidas">Bebidas</a>
+            <a class="tab" href="#combos">Combos</a>
+          </div>
+
+          <div class="cardapio-controles">
+            <div class="busca">
+              <input type="search" id="busca-cardapio" placeholder="Buscar por nome ou ingrediente" aria-label="Buscar no cardápio" autocomplete="off" />
+            </div>
+            <div class="filtros" id="filtros">
+              <button type="button" class="filtro" data-filtro="vegetariana">Vegetariana</button>
+              <button type="button" class="filtro" data-filtro="doce">Doce</button>
+            </div>
+          </div>
+          <p class="cardapio-contador" id="cardapio-contador"></p>
+          <p class="cardapio-vazio" id="cardapio-vazio" hidden>
+            Nenhum item encontrado. Tente outro nome ou ingrediente.
+          </p>
+
+          <div class="menu-group active" id="pizzas">
+            <h3 class="group-title">Pizzas</h3>
+            <ul class="menu-list"></ul>
+          </div>
+
+          <div class="menu-group" id="bebidas">
+            <h3 class="group-title">Bebidas</h3>
+            <ul class="menu-list"></ul>
+          </div>
+
+          <div class="menu-group" id="combos">
+            <h3 class="group-title">Combos</h3>
+            <ul class="menu-list"></ul>
+          </div>
+
+          <p class="menu-note">
+            Cardápio ilustrativo. Sabores e composições podem variar.
+          </p>
+        </div>
+      </section>
+
+      <section class="section delivery" id="delivery">
+        <div class="container">
+          <p class="eyebrow">Consegna a Casa</p>
+          <h2 class="section-title">Delivery e Como Pedir</h2>
+          <p class="section-intro">
+            Peça em poucos passos e receba a All'Italiana no conforto da sua casa.
+          </p>
+
+          <ol class="passos">
+            <li class="passo">
+              <span class="passo-num">1</span>
+              <h3>Escolha sua pizza</h3>
+              <p>Veja o cardápio e escolha sabores, bebidas ou um combo.</p>
+            </li>
+            <li class="passo">
+              <span class="passo-num">2</span>
+              <h3>Entre em contato</h3>
+              <p>Chame no WhatsApp ou ligue para a gente.</p>
+            </li>
+            <li class="passo">
+              <span class="passo-num">3</span>
+              <h3>Confirme o endereço</h3>
+              <p>Informe o endereço de entrega e a forma de pagamento.</p>
+            </li>
+            <li class="passo">
+              <span class="passo-num">4</span>
+              <h3>Receba em casa</h3>
+              <p>Sua pizza sai do forno a lenha e chega quentinha.</p>
+            </li>
+          </ol>
+
+          <h3 class="subtitulo">Canais de pedido</h3>
+          <div class="canais">
+                <a class="btn btn-verde" id="whatsapp" href="https://wa.me/5543999990000" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+                <a class="btn btn-contorno" href="tel:+554300000000">Ligar: (43) 0000-0000</a>
+              </div>
+
+          <h3 class="subtitulo">Informações de entrega</h3>
+          <div class="info-grid">
+            <div class="info-card">
+              <h3>Horário de atendimento</h3>
+              <p>Ter a qui: 18h às 23h<br />Sex e sáb: 18h às 00h<br />Dom: 17h às 23h<br />Seg: fechado</p>
+              <span class="status-aberto" id="status-aberto"></span>
+            </div>
+            <div class="info-card">
+              <h3>Área atendida</h3>
+              <p>Centro, Jardim Paraná, Vila Nova e Jardim Europa.</p>
+            </div>
+            <div class="info-card">
+              <h3>Tempo médio</h3>
+              <p>De 40 a 60 minutos, conforme o movimento da casa.</p>
+            </div>
+            <div class="info-card">
+              <h3>Retirada no local</h3>
+              <p>Prefere buscar? Faça o pedido e retire no balcão.</p>
+            </div>
+          </div>
+
+          <p class="aviso">
+            Formas de pagamento (informativo): Pix, cartões de débito e crédito
+            e dinheiro. O pagamento é combinado no momento do pedido.
+          </p>
+        </div>
+      </section>
+
+      <section class="section galeria" id="galeria">
+        <div class="container">
+          <p class="eyebrow">La Galleria</p>
+          <h2 class="section-title">Galeria de Fotos</h2>
+          <p class="section-intro">
+            Um pouco do nosso forno, dos ingredientes e das pizzas que saem de lá.
+            Clique em uma foto para ampliar.
+          </p>
+
+          <ul class="galeria-grid">
+            <li>
+              <button type="button" class="galeria-item"><img src="images/galeria-1.jpg" alt="Pizza de queijos fatiada sobre tábua de madeira, com tomates-cereja e alecrim" /></button>
+            </li>
+            <li>
+              <button type="button" class="galeria-item"><img src="images/galeria-2.jpg" alt="Tomates-cereja no cacho e ramos de alecrim ao lado de fatias de pizza" /></button>
+            </li>
+            <li>
+              <button type="button" class="galeria-item"><img src="images/galeria-3.jpg" alt="Detalhe das fatias de pizza com queijo derretido e dourado" /></button>
+            </li>
+            <li>
+              <button type="button" class="galeria-item"><img src="images/galeria-4.jpg" alt="Pizza napolitana recém-saída do forno a lenha, sobre tábua rústica" /></button>
+            </li>
+            <li>
+              <button type="button" class="galeria-item"><img src="images/galeria-5.jpg" alt="Chamas acesas dentro do forno a lenha da pizzaria" /></button>
+            </li>
+            <li>
+              <button type="button" class="galeria-item"><img src="images/galeria-6.jpg" alt="Detalhe da borda alta e dourada de uma pizza napolitana" /></button>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section historia" id="historia">
+        <div class="container historia-grid">
+          <div class="historia-img">
+            <img src="images/nik-owens-40OJLYVWeeM-unsplash.jpg" alt="Pizza napolitana saindo do forno a lenha" />
+          </div>
+
+          <div class="historia-texto">
+            <p class="eyebrow">La Nostra Storia</p>
+            <h2 class="section-title">Nossa História</h2>
+            <p>
+              A All'Italiana nasceu da vontade de levar à mesa o sabor das
+              receitas de família, passadas de geração em geração. Tudo
+              começou em uma pequena cozinha, com farinha, tomate, azeite e
+              muito carinho.
+            </p>
+            <p>
+              Hoje, mantemos o mesmo cuidado: massa de longa fermentação,
+              ingredientes selecionados e o calor do forno a lenha, que dá a
+              cada pizza a crosta dourada e o aroma inconfundível.
+            </p>
+            <p>
+              Mais do que uma pizzaria, queremos ser um lugar de encontro,
+              onde amigos e famílias se reúnem para compartilhar boas
+              conversas e bons sabores.
+            </p>
+
+            <ul class="valores">
+              <li><strong>Tradição</strong><span>Receitas de família</span></li>
+              <li><strong>Frescor</strong><span>Ingredientes selecionados</span></li>
+              <li><strong>Forno a lenha</strong><span>Sabor autêntico</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contatos">
+      <div class="tricolor"></div>
+
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h2 class="footer-brand">All'Italiana</h2>
+          <p>A verdadeira experiência e sabor da pizza italiana.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Horário</h3>
+          <ul>
+            <li>Terça a quinta: 18h às 23h</li>
+            <li>Sexta e sábado: 18h às 00h</li>
+            <li>Domingo: 17h às 23h</li>
+            <li>Segunda: fechado</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contato</h3>
+          <ul>
+            <li>Rua das Oliveiras, 123 – Centro</li>
+            <li><a href="tel:+554300000000">(43) 0000-0000</a></li>
+            <li>contato@allitaliana.com.br</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navegue</h3>
+          <ul>
+            <li><a href="#cardapio">Cardápio</a></li>
+            <li><a href="#delivery">Delivery e Como Pedir</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#historia">Nossa História</a></li>
+            <li><a href="Curriculum/index.html">Currículo</a></li>
+            <li><a href="#inicio">Voltar ao topo</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="copyright">
+        &copy; <span id="ano">2026</span> All'Italiana. Todos os direitos
+        reservados. Cardápio e dados de contato fictícios.
+      </p>
+    </footer>
+
+    <button type="button" id="voltar-topo" class="voltar-topo" aria-label="Voltar ao topo">&uarr;</button>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button type="button" class="lightbox-fechar" aria-label="Fechar">&times;</button>
+      <button type="button" class="lightbox-nav lightbox-ant" aria-label="Foto anterior">&lsaquo;</button>
+      <figure class="lightbox-fig">
+        <img class="lightbox-img" alt="" />
+        <figcaption class="lightbox-legenda"></figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-prox" aria-label="Próxima foto">&rsaquo;</button>
+    </div>
+  </body>
+</html>

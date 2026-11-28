@@ -1,0 +1,127 @@
+<!doctype html>
+
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Entrar – All'Italiana</title>
+
+    <script>
+      const temaInicial =
+        localStorage.getItem("tema") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", temaInicial);
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Idiqlat:wght@200;300;400&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+  </head>
+
+  <body>
+    <header class="site-header" id="inicio">
+      <nav class="menu-header">
+        <a href="index.html" class="brand">All'Italiana</a>
+
+        <div class="nav-acoes">
+          <button type="button" id="theme-toggle" class="icone-btn" aria-label="Ativar modo escuro">&#9790;</button>
+          <button type="button" id="menu-toggle" class="icone-btn menu-toggle" aria-label="Abrir menu">
+            <span class="menu-toggle-barras"></span>
+          </button>
+        </div>
+
+        <ul id="menu-links">
+          <li><a href="index.html#cardapio">Cardápio</a></li>
+          <li><a href="index.html#delivery">Delivery</a></li>
+          <li><a href="index.html#galeria">Galeria</a></li>
+          <li><a href="index.html#historia">Nossa História</a></li>
+          <li><a href="index.html#contatos">Contatos</a></li>
+          <li><a href="cadastro.html">Cadastro</a></li>
+          <li><a href="admin.html">Admin</a></li>
+        </ul>
+      </nav>
+      <div class="tricolor"></div>
+    </header>
+
+    <main class="section pagina-form">
+      <div class="container container-estreito">
+        <p class="eyebrow">Bentornato</p>
+        <h1 class="section-title">Entrar</h1>
+        <p class="section-intro">Acesse sua conta All'Italiana.</p>
+
+        <form class="form-card" id="form-login" action="index.html" method="get">
+          <div class="campo">
+            <label for="login-email">E-mail</label>
+            <input type="email" id="login-email" name="email" autocomplete="email" required />
+          </div>
+          <div class="campo">
+            <label for="login-senha">Senha</label>
+            <input type="password" id="login-senha" autocomplete="current-password" required />
+          </div>
+
+          <div class="acoes-form">
+            <button type="submit" class="btn">Entrar</button>
+          </div>
+          <p class="form-link">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer" id="contatos">
+      <div class="tricolor"></div>
+
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <h2 class="footer-brand">All'Italiana</h2>
+          <p>A verdadeira experiência e sabor da pizza italiana.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Horário</h3>
+          <ul>
+            <li>Terça a quinta: 18h às 23h</li>
+            <li>Sexta e sábado: 18h às 00h</li>
+            <li>Domingo: 17h às 23h</li>
+            <li>Segunda: fechado</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contato</h3>
+          <ul>
+            <li>Rua das Oliveiras, 123 – Centro</li>
+            <li><a href="tel:+554300000000">(43) 0000-0000</a></li>
+            <li>contato@allitaliana.com.br</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navegue</h3>
+          <ul>
+            <li><a href="index.html#cardapio">Cardápio</a></li>
+            <li><a href="index.html#delivery">Delivery e Como Pedir</a></li>
+            <li><a href="index.html#galeria">Galeria</a></li>
+            <li><a href="index.html#historia">Nossa História</a></li>
+            <li><a href="Curriculum/index.html">Currículo</a></li>
+            <li><a href="#inicio">Voltar ao topo</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="copyright">
+        &copy; <span id="ano">2026</span> All'Italiana. Todos os direitos
+        reservados. Cardápio e dados de contato fictícios.
+      </p>
+    </footer>
+
+    <button type="button" id="voltar-topo" class="voltar-topo" aria-label="Voltar ao topo">&uarr;</button>
+  </body>
+</html>
